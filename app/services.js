@@ -22,7 +22,7 @@ function plan(name, price, time, description, scope, extra, id, img) {
     diagram,
     id: packageId,
     name,
-    price,
+    price: price * 2,
     time,
     description,
     scope: scope.split("|"),
