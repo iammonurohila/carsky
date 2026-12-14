@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { items, calculate, today, address } from "./data";
 import Directory, { Featured, url, offline, photo } from "./directory";
+import { pages } from "./help";
 import Invoice from "./invoice";
 const money = (x) => "₹" + x.toLocaleString("en-IN");
 function Catalog({ service, add, car, cart }) {
@@ -77,7 +78,7 @@ function Catalog({ service, add, car, cart }) {
     </section>
   );
 }
-export default function Store({ initial = "" }) {
+export default function Store({ initial = "", children }) {
   const [route, R] = useState(initial);
   const home = offline ? "" : "/";
   useEffect(() => {
@@ -213,7 +214,8 @@ export default function Store({ initial = "" }) {
             <a href={url()}>Services</a>
             <a href={home + "#shop"}>Shop products</a>
             <a href={home + "#how"}>How it works</a>
-            <a href={home + "#about"}>About us</a>
+            <a href="/about-us">About Us</a>
+            <a href="/contact-us">Contact Us</a>
           </div>
           <button className="plain" onClick={() => P("My bookings")}>
             <CalendarDays size={18} /> My bookings
@@ -222,156 +224,174 @@ export default function Store({ initial = "" }) {
             <ShoppingBag size={18} /> Cart (
             {Object.values(cart).reduce((a, b) => a + b, 0)})
           </button>
-        </nav>
-      </header>
-      {route ? (
-        <Directory key={route} {...{ route, add, cart, car, V }} />
-      ) : (
-        <>
-          <main>
-            <div className="hero">
-              <div className="intro">
-                <small>
-                  <MapPin size={16} /> SECTOR 121 · NOIDA
-                </small>
-                <h1>
-                  Car care with a<br />
-                  <em>finer finish.</em>
-                </h1>
-                <p>
-                  Book a wash, refresh your interiors or protect your paint at
-                  our Noida studio.
-                </p>
-                <div className="actions">
-                  <a href={url()}>
-                    Explore services <ArrowRight />
-                  </a>
-                  <a href={home + "#shop"}>
-                    Shop products <ChevronRight />
-                  </a>
-                </div>
-              </div>
-              <form
-                className="quick"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const d = new FormData(e.target);
-                  V([d.get("make"), d.get("model"), d.get("fuel")].join(" · "));
-                  F(d.get("mobile"));
-                  try {
-                    sessionStorage.mobile = d.get("mobile");
-                    sessionStorage.vehicle = [
-                      d.get("make"),
-                      d.get("model"),
-                      d.get("fuel"),
-                    ].join(" · ");
-                  } catch {}
-                  location.href = url();
-                }}
-              >
-                <h3>
-                  <CarFront /> Quick booking
-                </h3>
-                <div className="fields">
-                  <label>
-                    Make
-                    <input
-                      name="make"
-                      required
-                      placeholder="e.g. Hyundai"
-                      maxLength="40"
-                      list="makes"
-                    />
-                  </label>
-                  <datalist id="makes">
-                    {[
-                      "Hyundai",
-                      "Maruti Suzuki",
-                      "Honda",
-                      "Toyota",
-                      "Mahindra",
-                      "Kia",
-                      "Tata",
-                      "BMW",
-                    ].map((m) => (
-                      <option key={m}>{m}</option>
-                    ))}
-                  </datalist>
-                  <label>
-                    Model
-                    <input
-                      required
-                      name="model"
-                      maxLength="40"
-                      placeholder="e.g. Creta"
-                    />
-                  </label>
-                  <label>
-                    Fuel type
-                    <select name="fuel">
-                      {["Petrol", "Diesel", "Electric", "CNG", "Hybrid"].map(
-                        (m) => (
-                          <option key={m}>{m}</option>
-                        ),
-                      )}
-                    </select>
-                  </label>
-                  <label>
-                    City
-                    <input readOnly value="Noida" />
-                  </label>
-                </div>
-                <label>
-                  Mobile number (+91)
-                  <input
-                    name="mobile"
-                    required
-                    pattern="[6-9][0-9]{9}"
-                    inputMode="numeric"
-                    placeholder="10-digit mobile number"
-                  />
-                </label>
-                <button>
-                  View service packages <ArrowRight />
-                </button>
-              </form>
-            </div>
-          </main>
-          <div className="notice">
-            Indicative prices · Final quote by phone · Noida pickup & home
-            delivery
-          </div>
-          <Featured />
-          <Catalog {...{ add, cart }} service={false} />
-          <section id="how">
-            <small>03 / YOUR VISIT</small>
-            <h2>How it works</h2>
-            <div className="grid">
-              {[
-                "Choose services or products",
-                "Request a slot for your car",
-                "Pick up or request delivery",
-              ].map((x, i) => (
-                <article key={i}>
-                  <div>
-                    <small>0{i + 1}</small>
-                    <h3>{x}</h3>
-                    <p>
-                      {
-                        [
-                          "Mix workshop packages and supplies in one cart.",
-                          "Add vehicle details at checkout. Please confirm your time by phone before visiting.",
-                          "Choose workshop pickup or Noida home delivery for products. Open My bookings to track your request.",
-                        ][i]
-                      }
-                    </p>
-                  </div>
-                </article>
+          <details className="navDrawer">
+            <summary aria-label="Menu">☰</summary>
+            <div>
+              <a href="/services">Services</a>
+              <a href="/#shop">Shop products</a>
+              <a href="/#how">How it works</a>
+              {Object.entries(pages).map(([k, v]) => (
+                <a key={k} href={"/" + k}>
+                  {v}
+                </a>
               ))}
             </div>
-          </section>
-        </>
-      )}
+          </details>
+        </nav>
+      </header>
+      {children ||
+        (route ? (
+          <Directory key={route} {...{ route, add, cart, car, V }} />
+        ) : (
+          <>
+            <main>
+              <div className="hero">
+                <div className="intro">
+                  <small>
+                    <MapPin size={16} /> SECTOR 121 · NOIDA
+                  </small>
+                  <h1>
+                    Car care with a<br />
+                    <em>finer finish.</em>
+                  </h1>
+                  <p>
+                    Book a wash, refresh your interiors or protect your paint at
+                    our Noida studio.
+                  </p>
+                  <div className="actions">
+                    <a href={url()}>
+                      Explore services <ArrowRight />
+                    </a>
+                    <a href={home + "#shop"}>
+                      Shop products <ChevronRight />
+                    </a>
+                  </div>
+                </div>
+                <form
+                  className="quick"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const d = new FormData(e.target);
+                    V(
+                      [d.get("make"), d.get("model"), d.get("fuel")].join(
+                        " · ",
+                      ),
+                    );
+                    F(d.get("mobile"));
+                    try {
+                      sessionStorage.mobile = d.get("mobile");
+                      sessionStorage.vehicle = [
+                        d.get("make"),
+                        d.get("model"),
+                        d.get("fuel"),
+                      ].join(" · ");
+                    } catch {}
+                    location.href = url();
+                  }}
+                >
+                  <h3>
+                    <CarFront /> Quick booking
+                  </h3>
+                  <div className="fields">
+                    <label>
+                      Make
+                      <input
+                        name="make"
+                        required
+                        placeholder="e.g. Hyundai"
+                        maxLength="40"
+                        list="makes"
+                      />
+                    </label>
+                    <datalist id="makes">
+                      {[
+                        "Hyundai",
+                        "Maruti Suzuki",
+                        "Honda",
+                        "Toyota",
+                        "Mahindra",
+                        "Kia",
+                        "Tata",
+                        "BMW",
+                      ].map((m) => (
+                        <option key={m}>{m}</option>
+                      ))}
+                    </datalist>
+                    <label>
+                      Model
+                      <input
+                        required
+                        name="model"
+                        maxLength="40"
+                        placeholder="e.g. Creta"
+                      />
+                    </label>
+                    <label>
+                      Fuel type
+                      <select name="fuel">
+                        {["Petrol", "Diesel", "Electric", "CNG", "Hybrid"].map(
+                          (m) => (
+                            <option key={m}>{m}</option>
+                          ),
+                        )}
+                      </select>
+                    </label>
+                    <label>
+                      City
+                      <input readOnly value="Noida" />
+                    </label>
+                  </div>
+                  <label>
+                    Mobile number (+91)
+                    <input
+                      name="mobile"
+                      required
+                      pattern="[6-9][0-9]{9}"
+                      inputMode="numeric"
+                      placeholder="10-digit mobile number"
+                    />
+                  </label>
+                  <button>
+                    View service packages <ArrowRight />
+                  </button>
+                </form>
+              </div>
+            </main>
+            <div className="notice">
+              Indicative prices · Final quote by phone · Noida pickup & home
+              delivery
+            </div>
+            <Featured />
+            <Catalog {...{ add, cart }} service={false} />
+            <section id="how">
+              <small>03 / YOUR VISIT</small>
+              <h2>How it works</h2>
+              <div className="grid">
+                {[
+                  "Choose services or products",
+                  "Request a slot for your car",
+                  "Pick up or request delivery",
+                ].map((x, i) => (
+                  <article key={i}>
+                    <div>
+                      <small>0{i + 1}</small>
+                      <h3>{x}</h3>
+                      <p>
+                        {
+                          [
+                            "Mix workshop packages and supplies in one cart.",
+                            "Add vehicle details at checkout. Please confirm your time by phone before visiting.",
+                            "Choose workshop pickup or Noida home delivery for products. Open My bookings to track your request.",
+                          ][i]
+                        }
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        ))}
       <footer id="about" className="siteFoot">
         <div className="footGrid">
           <div className="footIntro">
@@ -410,6 +430,9 @@ export default function Store({ initial = "" }) {
           </div>
           <div>
             <h3>Customer care</h3>
+            <a href="/about-us">About Us</a>
+            <a href="/contact-us">Contact Us</a>
+            <a href="/faqs">FAQs</a>
             <a href="/#shop">Shop products</a>
             <a href="/#how">How it works</a>
             <button
@@ -456,6 +479,15 @@ export default function Store({ initial = "" }) {
               Get directions <ArrowUpRight size={16} />
             </a>
           </div>
+        </div>
+        <div className="policyLinks">
+          {Object.entries(pages)
+            .slice(3)
+            .map(([k, v]) => (
+              <a key={k} href={"/" + k}>
+                {v}
+              </a>
+            ))}
         </div>
         <div className="footBase">
           <span>
@@ -701,6 +733,25 @@ export default function Store({ initial = "" }) {
                   {error ||
                     "Car Sky will use these details to contact you about this request. Final price and availability require workshop confirmation. No charge now."}
                 </p>
+                <div className="checkoutLinks">
+                  Review our{" "}
+                  <a
+                    href="/terms-and-conditions"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Terms
+                  </a>
+                  ,{" "}
+                  <a href="/privacy-policy" target="_blank" rel="noopener">
+                    Privacy Policy
+                  </a>{" "}
+                  and{" "}
+                  <a href="/refund-policy" target="_blank" rel="noopener">
+                    Refund Policy
+                  </a>
+                  .
+                </div>
                 <button disabled={busy}>
                   {busy ? "Saving…" : "Submit booking request"}
                 </button>
