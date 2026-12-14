@@ -4,7 +4,8 @@ import { ArrowRight, Check, Clock, MapPin, Phone, Search } from "lucide-react";
 export const offline = process.env.NEXT_PUBLIC_PREVIEW === "yes";
 export const url = (g = "", p = "") =>
   (offline ? "#" : "/") + "services" + (g ? "/" + g : "") + (p ? "/" + p : "");
-export const photo = (x) => "/" + x.img + ".webp";
+export const photo = (x) =>
+  x.imgPath ? "/" + x.imgPath : "/" + x.img + ".webp";
 const price = (x) =>
   x.price ? "₹" + x.price.toLocaleString("en-IN") : "Enquiry";
 function Tiles({ rows }) {
@@ -12,7 +13,7 @@ function Tiles({ rows }) {
     <div className="grid tiles">
       {rows.map((g) => (
         <a key={g.slug} href={url(g.slug)}>
-          <img src={photo(g)} alt="" />
+          <img src={photo(g)} alt={g.name} loading="lazy" />
           <div>
             <small>
               {g.plans.length} {g.plans.length === 1 ? "package" : "packages"}{" "}
@@ -178,8 +179,28 @@ export default function Directory({ route, add, cart, car, V }) {
                     </div>
                   )}
                 </div>
-                <img src={photo(x || groups[0])} alt="" />
+                <img
+                  src={photo(x || groups[0])}
+                  className={p?.diagram ? "panelMap" : "packagePhoto"}
+                  alt={
+                    p?.diagram
+                      ? p.name + " highlighted in orange"
+                      : x?.name || "Car servicing"
+                  }
+                />
               </div>
+              {p?.diagram && (
+                <p>
+                  Orange marks the selected panel. Left and right are shown from
+                  the driver’s perspective, facing forward.
+                </p>
+              )}
+              {[128, 129, 130].includes(p?.id) && (
+                <p>
+                  Illustrative fitting photo. Confirm the tyre model, tread and
+                  size with the workshop.
+                </p>
+              )}
               <p className="demo">
                 Estimates include GST. Confirm vehicle compatibility, parts and
                 slot before visiting.
@@ -270,7 +291,12 @@ export default function Directory({ route, add, cart, car, V }) {
                 .filter((y) => q || y !== p)
                 .map((y) => (
                   <a className="option" key={y.id} href={url(y.group, y.slug)}>
-                    <img src={photo(y)} alt="" />
+                    <img
+                      src={photo(y)}
+                      alt={y.name}
+                      className={y.diagram ? "panelMap" : ""}
+                      loading="lazy"
+                    />
                     <div>
                       <small>{y.time}</small>
                       <h3>{y.name}</h3>

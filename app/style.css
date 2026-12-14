@@ -1125,3 +1125,21 @@ summary {
     width: 66px;
   }
 }
+.banner img.panelMap,
+.option img.panelMap {
+  object-fit: contain;
+  background: #16191e;
+  mask-image: none;
+}
+.banner img.packagePhoto {
+  mask-image: linear-gradient(90deg, transparent, #000 13%);
+}
+@media (max-width: 740px) {
+  .banner img.packagePhoto {
+    height: clamp(215px, 66vw, 305px);
+    mask-image: linear-gradient(#000 85%, transparent);
+  }
+  .banner img.panelMap {
+    height: clamp(190px, 60vw, 265px);
+  }
+}

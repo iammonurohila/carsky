@@ -7,8 +7,20 @@ function group(name, img, summary, question, answer) {
   groups.push(g);
 }
 function plan(name, price, time, description, scope, extra, id, img) {
+  const packageId = id || 101 + packages.length;
+  const diagram = packageId >= 114 && packageId <= 123;
+  const imgPath = diagram
+    ? "packages/" + packageId + ".svg"
+    : [
+          102, 103, 104, 107, 108, 110, 111, 112, 113, 124, 125, 126, 128, 129,
+          130, 131, 132, 135, 137, 138, 139, 141, 142, 143, 144, 9,
+        ].includes(packageId)
+      ? "packages/" + packageId + ".webp"
+      : undefined;
   const p = {
-    id: id || 101 + packages.length,
+    imgPath,
+    diagram,
+    id: packageId,
     name,
     price,
     time,
