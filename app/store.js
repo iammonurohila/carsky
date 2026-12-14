@@ -212,7 +212,7 @@ export default function Store({ initial = "", children }) {
           </a>
           <div className="links">
             <a href={url()}>Services</a>
-            <a href={home + "#shop"}>Shop products</a>
+            <a href="/shop">Shop products</a>
             <a href={home + "#how"}>How it works</a>
             <a href="/about-us">About Us</a>
             <a href="/contact-us">Contact Us</a>
@@ -228,7 +228,7 @@ export default function Store({ initial = "", children }) {
             <summary aria-label="Menu">☰</summary>
             <div>
               <a href="/services">Services</a>
-              <a href="/#shop">Shop products</a>
+              <a href="/shop">Shop products</a>
               <a href="/#how">How it works</a>
               {Object.entries(pages).map(([k, v]) => (
                 <a key={k} href={"/" + k}>
@@ -262,7 +262,7 @@ export default function Store({ initial = "", children }) {
                     <a href={url()}>
                       Explore services <ArrowRight />
                     </a>
-                    <a href={home + "#shop"}>
+                    <a href="/shop">
                       Shop products <ChevronRight />
                     </a>
                   </div>
@@ -363,6 +363,7 @@ export default function Store({ initial = "", children }) {
             </div>
             <Featured />
             <Catalog {...{ add, cart }} service={false} />
+            <section className="shopCatalogLink"><a className="footAccent" href="/shop">Browse the full product catalogue →</a></section>
             <section id="how">
               <small>03 / YOUR VISIT</small>
               <h2>How it works</h2>
@@ -433,7 +434,7 @@ export default function Store({ initial = "", children }) {
             <a href="/about-us">About Us</a>
             <a href="/contact-us">Contact Us</a>
             <a href="/faqs">FAQs</a>
-            <a href="/#shop">Shop products</a>
+            <a href="/shop">Shop products</a>
             <a href="/#how">How it works</a>
             <button
               onClick={() => {

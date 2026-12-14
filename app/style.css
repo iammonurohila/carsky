@@ -1143,3 +1143,46 @@ summary {
     height: clamp(190px, 60vw, 265px);
   }
 }
+
+.shopPage{background:#f8f8fa;color:#191b20}
+.shopHero{background:#16191d;color:white}
+.shopHero>div{width:min(1160px,91%);margin:auto;padding:40px 0}
+.shopHero h1{font-size:clamp(34px,5vw,58px);margin:15px 0 10px;letter-spacing:-.04em}
+.shopHero p{color:#d5d9de;margin:0}
+.shopShell{padding:24px 0 55px}
+.shopGroups{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.shopGroups a{background:#fff;border:1px solid #e6e7ea;padding:14px;display:flex;justify-content:space-between;align-items:center;border-radius:12px;font-weight:800}
+.shopBrands{padding:20px 0}
+.shopBrands h2{font-size:23px;margin:0}
+.shopArrows,.shopPagination,.shopCount{display:flex;align-items:center;gap:8px}
+.shopArrows button{padding:6px;border-radius:8px;background:#1f242a}
+.shopRail{display:flex;gap:12px;overflow-x:auto;padding:10px 0;scroll-snap-type:x proximity}
+.shopRail button{background:white;border:1px solid #e2e4e6;flex:0 0 120px;padding:8px;display:grid;place-items:center;gap:4px;color:#242830;font-size:12px;scroll-snap-align:start}
+.shopRail button[aria-pressed=true]{border:2px solid #dc480c;background:#fff2e9}
+.shopRail img{width:98px;height:40px;object-fit:contain}
+.shopLayout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}
+.shopCategories{background:white;border:1px solid #e2e4e6;border-radius:12px;padding:14px;align-self:start}
+.shopCategories summary{cursor:pointer;font-weight:800;margin-bottom:8px}
+.shopCategories a{display:block;padding:5px 7px;border-radius:6px}
+.shopParent{font-weight:800;margin-top:8px}
+.shopChild{font-size:13px;margin-left:8px}
+.shopCategories a[aria-current]{background:#fff1e9;color:#b83806;font-weight:800}
+.shopControls{display:flex;gap:10px}
+.shopControls label{display:flex;align-items:center;gap:8px;border:1px solid #ddd;background:white;border-radius:9px;padding:0 10px;flex:1}
+.shopControls input{border:0;background:transparent;min-width:0;margin:0}
+.shopControls select{width:auto;margin:0}
+.shopGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shopCard{display:flex;flex-direction:column;background:white}
+.shopCard .shopPhoto{padding:12px;display:grid;place-items:center;aspect-ratio:1.15;background:#fff}
+.shopPhoto img{width:100%;height:100%;max-height:210px;object-fit:contain}
+.shopCardBody{display:flex;align-items:flex-start;flex-direction:column;flex:1;gap:8px;padding:13px}
+.shopCard h3{margin:0 0 auto;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.shopCardBody label{width:100%;margin:0}
+.shopCardBody select{padding:7px}
+.shopQuote{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;background:#e8460a;color:white;font-size:13px;font-weight:800}
+.shopQuote:hover{background:#b93608;color:white}
+.shopReference{font-size:12px;color:#565c65}
+.shopPagination{justify-content:center;margin-top:24px}
+@media(max-width:900px){.shopGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.shopLayout{grid-template-columns:minmax(0,1fr)}.shopGroups{grid-template-columns:repeat(2,1fr)}.shopCategories{max-height:190px;overflow:auto}.shopGrid{gap:8px}.shopCardBody{padding:9px}.shopControls select{max-width:90px}}
+.shopCatalogLink{padding:0 0 25px;font-weight:800;color:#b83806}

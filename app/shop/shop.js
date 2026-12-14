@@ -1,0 +1,315 @@
+"use client";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Search, Mail } from "lucide-react";
+import nav from "./data/nav.json";
+import d0 from "./data/0.json";
+import d1 from "./data/1.json";
+import d2 from "./data/2.json";
+import d3 from "./data/3.json";
+import d4 from "./data/4.json";
+import d5 from "./data/5.json";
+import d6 from "./data/6.json";
+import d7 from "./data/7.json";
+import d8 from "./data/8.json";
+import d9 from "./data/9.json";
+
+const products = [
+  ...d0,
+  ...d1,
+  ...d2,
+  ...d3,
+  ...d4,
+  ...d5,
+  ...d6,
+  ...d7,
+  ...d8,
+  ...d9,
+];
+const brandNames = new Map(nav.brands.map(([key, name]) => [key, name]));
+const pageSize = 24;
+
+function Product({ row }) {
+  const [handle, name, img, , brands, variants] = row;
+  const [variant, setVariant] = useState(variants[0] || "");
+  const brand = brands
+    .map((key) => brandNames.get(key))
+    .filter(Boolean)
+    .join(" / ");
+  const subject = encodeURIComponent("Product quote request: " + name);
+  const body = encodeURIComponent(
+    "Hi Car Sky, please confirm your price, availability and pickup or delivery options for:\n\n" +
+      name +
+      (variant ? "\nVariant: " + variant : "") +
+      "\n\nQuantity: ",
+  );
+  return (
+    <article className="shopCard">
+      <div className="shopPhoto">
+        {img ? (
+          <img
+            src={img}
+            loading="lazy"
+            decoding="async"
+            alt={name}
+            onError={(event) => {
+              event.currentTarget.hidden = true;
+            }}
+          />
+        ) : (
+          <span>Image unavailable</span>
+        )}
+      </div>
+      <div className="shopCardBody">
+        {brand && <small>{brand}</small>}
+        <h3>{name}</h3>
+        {variants.length > 1 && (
+          <label>
+            Variant
+            <select
+              value={variant}
+              onChange={(event) => setVariant(event.target.value)}
+            >
+              {variants.map((value) => (
+                <option key={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {variants.length === 1 && <p>{variant}</p>}
+        <a
+          className="shopQuote"
+          href={
+            "mailto:carskyaga@gmail.com?subject=" + subject + "&body=" + body
+          }
+        >
+          <Mail size={15} /> Request quote
+        </a>
+        <a
+          className="shopReference"
+          href={"https://carcosmic.com/products/" + handle}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Product specifications ↗
+        </a>
+      </div>
+    </article>
+  );
+}
+
+export default function Shop({ category, title }) {
+  const [group, sub] = category;
+  const groupData = nav.groups.find(([key]) => key === group);
+  const [query, setQuery] = useState("");
+  const [brand, setBrand] = useState("");
+  const [sort, setSort] = useState("");
+  const [page, setPage] = useState(0);
+  const rail = useRef(null);
+  const list = useRef(null);
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const filtered = products.filter(([, name, , keys, brands, variants]) => {
+    if (
+      sub
+        ? !keys.includes(sub)
+        : groupData && !groupData[2].some((id) => keys.includes(id))
+    )
+      return false;
+    if (brand && !brands.includes(brand)) return false;
+    const searchText = [
+      name,
+      ...brands.map((key) => brandNames.get(key)),
+      ...variants,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return words.every((word) => searchText.includes(word));
+  });
+  if (sort)
+    filtered.sort((a, b) =>
+      sort === "az" ? a[1].localeCompare(b[1]) : b[1].localeCompare(a[1]),
+    );
+  const pages = Math.ceil(filtered.length / pageSize);
+
+  function chooseBrand(key) {
+    setBrand(key === brand ? "" : key);
+    setPage(0);
+  }
+
+  function goTo(next) {
+    setPage(next);
+    list.current.scrollIntoView({ block: "start" });
+  }
+
+  return (
+    <main className="shopPage">
+      <div className="shopHero">
+        <div>
+          <a href="/">Home</a> <span> / </span> <a href="/shop">Shop</a>
+          {group && <span> / {title}</span>}
+          <h1>{title}</h1>
+          <p>
+            Browse detailing supplies and workshop equipment. Ask Car Sky to
+            confirm price and availability.
+          </p>
+        </div>
+      </div>
+      <section className="shopShell">
+        {!group && (
+          <div className="shopGroups">
+            {nav.groups.map(([key, name]) => (
+              <a href={"/shop/" + key} key={key}>
+                {name} <ChevronRight size={18} />
+              </a>
+            ))}
+          </div>
+        )}
+        <div className="shopBrands">
+          <div className="row">
+            <h2>Shop by brand</h2>
+            <div className="shopArrows">
+              <button
+                type="button"
+                aria-label="Previous brands"
+                onClick={() =>
+                  rail.current.scrollBy({ left: -340, behavior: "smooth" })
+                }
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next brands"
+                onClick={() =>
+                  rail.current.scrollBy({ left: 340, behavior: "smooth" })
+                }
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+          <div className="shopRail" ref={rail}>
+            {nav.brands.map(([key, name, logo]) => (
+              <button
+                key={key}
+                type="button"
+                title={name}
+                aria-pressed={brand === key}
+                onClick={() => chooseBrand(key)}
+              >
+                <img
+                  src={logo}
+                  alt={name}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                />
+                <span>{name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="shopLayout" ref={list}>
+          <details className="shopCategories" open>
+            <summary>Categories</summary>
+            <a href="/shop" aria-current={!group ? "page" : undefined}>
+              All products
+            </a>
+            {nav.groups.map(([key, name, children]) => (
+              <div key={key}>
+                <a
+                  className="shopParent"
+                  href={"/shop/" + key}
+                  aria-current={group === key && !sub ? "page" : undefined}
+                >
+                  {name}
+                </a>
+                {children.map((id) => (
+                  <a
+                    className="shopChild"
+                    key={id}
+                    href={"/shop/" + key + "/" + id}
+                    aria-current={
+                      group === key && sub === id ? "page" : undefined
+                    }
+                  >
+                    {nav.labels[id]}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </details>
+          <div className="shopResults">
+            <div className="shopControls">
+              <label>
+                <Search size={18} />
+                <input
+                  aria-label="Search products"
+                  type="search"
+                  placeholder="Search products or brands"
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setPage(0);
+                  }}
+                />
+              </label>
+              <select
+                aria-label="Sort products"
+                value={sort}
+                onChange={(event) => {
+                  setSort(event.target.value);
+                  setPage(0);
+                }}
+              >
+                <option value="">Featured</option>
+                <option value="az">Name A–Z</option>
+                <option value="za">Name Z–A</option>
+              </select>
+            </div>
+            <div className="shopCount">
+              <p aria-live="polite">
+                {filtered.length} products
+                {brand ? " · " + brandNames.get(brand) : ""}
+              </p>
+              {brand && (
+                <button className="plain" onClick={() => chooseBrand(brand)}>
+                  Clear brand
+                </button>
+              )}
+            </div>
+            {!filtered.length && (
+              <p>
+                Try clearing the brand or searching for a different product.{" "}
+                <a href="/shop">Browse all products</a>.
+              </p>
+            )}
+            <div className="shopGrid">
+              {filtered
+                .slice(page * pageSize, (page + 1) * pageSize)
+                .map((row) => (
+                  <Product key={row[0]} row={row} />
+                ))}
+            </div>
+            {pages > 1 && (
+              <div className="shopPagination">
+                <button disabled={page === 0} onClick={() => goTo(page - 1)}>
+                  Previous
+                </button>
+                <span>
+                  Page {page + 1} of {pages}
+                </span>
+                <button
+                  disabled={page + 1 === pages}
+                  onClick={() => goTo(page + 1)}
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
