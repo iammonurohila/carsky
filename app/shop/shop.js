@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Search, Mail } from "lucide-react";
 import nav from "./data/nav.json";
 import d0 from "./data/0.json";
@@ -106,6 +106,12 @@ export default function Shop({ category, title }) {
   const [page, setPage] = useState(0);
   const rail = useRef(null);
   const list = useRef(null);
+
+  useEffect(() => {
+    const selected = new URLSearchParams(window.location.search).get("brand");
+    if (brandNames.has(selected)) setBrand(selected);
+  }, []);
+
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const filtered = products.filter(([, name, , keys, brands, variants]) => {
     if (

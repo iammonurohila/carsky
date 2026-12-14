@@ -19,6 +19,7 @@ import {
 import { items, calculate, today, address } from "./data";
 import Directory, { Featured, url, offline, photo } from "./directory";
 import { pages } from "./help";
+import BrandSlider from "./brand-slider";
 import Invoice from "./invoice";
 const money = (x) => "₹" + x.toLocaleString("en-IN");
 function Catalog({ service, add, car, cart }) {
@@ -391,6 +392,7 @@ export default function Store({ initial = "", children }) {
                 ))}
               </div>
             </section>
+            <BrandSlider />
           </>
         ))}
       <footer id="about" className="siteFoot">
