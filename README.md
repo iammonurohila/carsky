@@ -1,0 +1,3 @@
+# Car Sky Auto Services
+Next.js workshop and product booking requests. Run npm ci, npm run dev. Configure private Vercel Blob BLOB_READ_WRITE_TOKEN and a random server-only ADMIN_TOKEN. Open /admin to manage requests. Production and development use separate keys. For isolated local tests set ORDER_DB=:memory: without VERCEL.
+The small workshop ledger uses conditional ETag writes. Migrate to managed SQL before scaling to a large booking volume. Confirm prices and times with customers before acceptance. Online payments are requests for follow-up. Printouts are estimates. Prior hosted records are separate.
