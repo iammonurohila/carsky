@@ -17,7 +17,7 @@ import {
   ReceiptText,
 } from "lucide-react";
 import { items, calculate, today, address } from "./data";
-import Directory, { Featured, url, offline, photo } from "./directory";
+import Directory, { ServiceShowcase, url, offline, photo } from "./directory";
 import { pages } from "./help";
 import BrandSlider from "./brand-slider";
 import CategoryShowcase from "./shop/category-showcase";
@@ -363,7 +363,7 @@ export default function Store({ initial = "", children, showWorkshopProducts = f
               Indicative prices · Final quote by phone · Noida pickup & home
               delivery
             </div>
-            <Featured />
+            <ServiceShowcase />
             <CategoryShowcase />
             <section id="how">
               <small>03 / YOUR VISIT</small>

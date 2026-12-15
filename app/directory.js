@@ -27,29 +27,52 @@ function Tiles({ rows }) {
     </div>
   );
 }
-export function Featured() {
+export function ServiceShowcase() {
   return (
-    <section id="services">
-      <small>01 / Noida workshop</small>
-      <div className="row">
-        <h2>Explore services</h2>
-        <a className="more" href={url()}>
-          View all services →
+    <section
+      id="services"
+      className="homeServices"
+      aria-labelledby="home-services-title"
+    >
+      <div className="categoryShowcaseHeader">
+        <h2 id="home-services-title">Explore Car Services</h2>
+        <a href={url()}>
+          View all services <ArrowRight aria-hidden="true" size={18} />
         </a>
       </div>
-      <Tiles
-        rows={[
-          groups[0],
-          groups[3],
-          groups[12],
-          groups[4],
-          groups[5],
-          groups[1],
-        ]}
-      />
-      <a className="more" href={url()}>
-        Browse all {groups.length} categories →
-      </a>
+      <p className="homeServicesIntro">
+        Browse {groups.length} service categories and {packages.length} packages for
+        your car at our Noida workshop.
+      </p>
+      <div className="homeServiceGrid">
+        {groups.map((group) => (
+          <article className="homeServiceCard" key={group.slug}>
+            <a className="homeServiceImage" href={url(group.slug)} aria-label={group.name}>
+              <img src={photo(group)} alt="" loading="lazy" decoding="async" />
+            </a>
+            <div className="homeServiceBody">
+              <h3>
+                <a href={url(group.slug)}>
+                  {group.name} <ArrowRight aria-hidden="true" size={17} />
+                </a>
+              </h3>
+              <p>{group.summary}</p>
+              <details className="homeServicePackages">
+                <summary>
+                  {group.plans.length === 1 ? "View package" : "View " + group.plans.length + " packages"}
+                </summary>
+                <ul>
+                  {group.plans.map((plan) => (
+                    <li key={plan.id}>
+                      <a href={url(group.slug, plan.slug)}>{plan.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
