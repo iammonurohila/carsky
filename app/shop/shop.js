@@ -12,6 +12,15 @@ import d6 from "./data/6.json";
 import d7 from "./data/7.json";
 import d8 from "./data/8.json";
 import d9 from "./data/9.json";
+import ppf from "./data/ppf.json";
+
+const ppfCategory = "car-paint-protection-film-ppf-car-coating";
+const ppfTypes = {
+  film: "Paint protection film",
+  coating: "PPF & vinyl coatings",
+  tools: "Installation tools & supplies",
+  samples: "Film samples",
+};
 
 const products = [
   ...d0,
@@ -31,6 +40,9 @@ const pageSize = 24;
 function Product({ row }) {
   const [handle, name, img, , brands, variants] = row;
   const [variant, setVariant] = useState(variants[0] || "");
+  const variantDetails = ppf[handle]?.variants[variant || "Default Title"];
+  const productImage = variantDetails?.image || img;
+  const sku = variantDetails?.sku;
   const brand = brands
     .map((key) => brandNames.get(key))
     .filter(Boolean)
@@ -40,14 +52,16 @@ function Product({ row }) {
     "Hi Car Sky, please confirm your price, availability and pickup or delivery options for:\n\n" +
       name +
       (variant ? "\nVariant: " + variant : "") +
+      (sku ? "\nSKU: " + sku : "") +
       "\n\nQuantity: ",
   );
   return (
     <article className="shopCard">
       <div className="shopPhoto">
-        {img ? (
+        {productImage ? (
           <img
-            src={img}
+            key={productImage}
+            src={productImage}
             loading="lazy"
             decoding="async"
             alt={name}
@@ -76,6 +90,7 @@ function Product({ row }) {
           </label>
         )}
         {variants.length === 1 && <p>{variant}</p>}
+        {sku && <span className="shopReference">SKU {sku}</span>}
         <a
           className="shopQuote"
           href={
@@ -99,10 +114,12 @@ function Product({ row }) {
 
 export default function Shop({ category, title }) {
   const [group, sub] = category;
+  const isPpf = sub === ppfCategory;
   const groupData = nav.groups.find(([key]) => key === group);
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState("");
   const [sort, setSort] = useState("");
+  const [ppfType, setPpfType] = useState("");
   const [page, setPage] = useState(0);
   const rail = useRef(null);
   const list = useRef(null);
@@ -113,7 +130,9 @@ export default function Shop({ category, title }) {
   }, []);
 
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const filtered = products.filter(([, name, , keys, brands, variants]) => {
+  const filtered = products.filter(([handle, name, , keys, brands, variants]) => {
+    const ppfProduct = ppf[handle];
+    if (isPpf && (!ppfProduct || (ppfType && ppfProduct.type !== ppfType))) return false;
     if (
       sub
         ? !keys.includes(sub)
@@ -125,6 +144,7 @@ export default function Shop({ category, title }) {
       name,
       ...brands.map((key) => brandNames.get(key)),
       ...variants,
+      ...Object.values(ppfProduct?.variants || {}).map(({ sku }) => sku),
     ]
       .join(" ")
       .toLowerCase();
@@ -134,6 +154,10 @@ export default function Shop({ category, title }) {
     filtered.sort((a, b) =>
       sort === "az" ? a[1].localeCompare(b[1]) : b[1].localeCompare(a[1]),
     );
+  if (isPpf && !sort) {
+    const order = Object.keys(ppf);
+    filtered.sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
+  }
   const pages = Math.ceil(filtered.length / pageSize);
 
   function chooseBrand(key) {
@@ -273,6 +297,23 @@ export default function Shop({ category, title }) {
                 <option value="za">Name Z–A</option>
               </select>
             </div>
+            {isPpf && (
+              <div className="shopControls">
+                <select
+                  aria-label="PPF product type"
+                  value={ppfType}
+                  onChange={(event) => {
+                    setPpfType(event.target.value);
+                    setPage(0);
+                  }}
+                >
+                  <option value="">All PPF product types</option>
+                  {Object.entries(ppfTypes).map(([key, label]) => (
+                    <option key={key} value={key}>{label}</option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="shopCount">
               <p aria-live="polite">
                 {filtered.length} products

@@ -1,0 +1,205 @@
+{
+  "saint-gobain-matt-hydro-plus-paint-protection-film": {
+    "type": "film",
+    "variants": {}
+  },
+  "saint-gobain-hydro-plus-paint-protection-film": {
+    "type": "film",
+    "variants": {}
+  },
+  "saint-gobain-sapphire-plus-paint-protection-film": {
+    "type": "film",
+    "variants": {}
+  },
+  "nar-paint-protection-film-ppf-instant-self-healing-tpu-s190-190um": {
+    "type": "film",
+    "variants": {}
+  },
+  "nar-paint-protection-film-ppf-heat-self-healing-tpu-matte-m190-190um": {
+    "type": "film",
+    "variants": {}
+  },
+  "nar-paint-protection-film-ppf-heat-self-healing-tpu-anti-yellowing-e190-190um": {
+    "type": "film",
+    "variants": {}
+  },
+  "nar-paint-protection-film-ppf-room-temperature-self-healing-tpu-t230-230um": {
+    "type": "film",
+    "variants": {}
+  },
+  "nar-paint-protection-film-ppf-heat-self-healing-tpu-h210-210um": {
+    "type": "film",
+    "variants": {}
+  },
+  "mg-guard-x-paint-protection-film-gloss-ppf-10y-warranty": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-MGPPF10Y"
+      }
+    }
+  },
+  "mg-guard-paint-protection-film-ppf-5y-warranty": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-MGMPPF5Y"
+      }
+    }
+  },
+  "mg-guard-matte-paint-protection-film-ppf-5y-warranty": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-MGPPF5Y"
+      }
+    }
+  },
+  "mg-guard-x-matte-paint-protection-film-ppf-10y-warranty": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-MGMPPF10"
+      }
+    }
+  },
+  "detail-glam-ppf-paint-protection-film-g3": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "DG-PPF"
+      }
+    }
+  },
+  "detail-glam-ppf-paint-protection-film-g10": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-DGPPF"
+      }
+    }
+  },
+  "detail-glam-ppf-paint-protection-film-g5": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-DGPPF5"
+      }
+    }
+  },
+  "professional-ppf-and-wrapping-cutter-knife-9-mm": {
+    "type": "tools",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-PPWCC"
+      }
+    }
+  },
+  "products-ppf-car-wrapping-window-film-tool-kit": {
+    "type": "tools",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-PPFKIT"
+      }
+    }
+  },
+  "window-ppf-wrap-tool-kit": {
+    "type": "tools",
+    "variants": {}
+  },
+  "waist-bag-tool-bag-for-paint-protection-film-and-car-wrapping": {
+    "type": "tools",
+    "variants": {}
+  },
+  "car-door-edge-guard-and-car-handle-cup-protector-ppf-kit": {
+    "type": "film",
+    "variants": {
+      "Default Title": {
+        "sku": "CDEG"
+      }
+    }
+  },
+  "carbon-steel-blades-30-degree-10-pcs-pack-ppftl14-9mm": {
+    "type": "tools",
+    "variants": {
+      "Default Title": {
+        "sku": "CC-CARBONBLAD"
+      }
+    }
+  },
+  "norton-ppf-vinyl-ceramic-coat-50ml": {
+    "type": "coating",
+    "variants": {}
+  },
+  "cquartz-skin-ppf-vinyl-nano-ceramic-coating": {
+    "type": "coating",
+    "variants": {}
+  },
+  "carpro-tajima-ppf-cutting-knife": {
+    "type": "tools",
+    "variants": {}
+  },
+  "rodim-ppf-rod-r-1-5-year-germany": {
+    "type": "film",
+    "variants": {}
+  },
+  "rodim-ppf-rodr2-7-year-germany": {
+    "type": "film",
+    "variants": {}
+  },
+  "precision-cutting-tool-aero-blade-for-ppf-edge": {
+    "type": "tools",
+    "variants": {}
+  },
+  "vinyl-wrapping-tools-set": {
+    "type": "tools",
+    "variants": {}
+  },
+  "cc-ppf-particle-display-material-comparison-set-tpu-pvc-tph-paint-protection-film-samples": {
+    "type": "samples",
+    "variants": {}
+  },
+  "professional-cutting-tool-for-ppf-window-tint-car-wrap-decal-film-installation-precision-snap-off-blade-cutter": {
+    "type": "tools",
+    "variants": {}
+  },
+  "saint-gobain-nor-shield-paint-protection-flim-6-year-usa": {
+    "type": "film",
+    "variants": {}
+  },
+  "saint-gobain-matt-nor-shield-paint-protection-flim-6-year-usa": {
+    "type": "film",
+    "variants": {}
+  },
+  "nar-paint-protection-film-tpu-satin-matte-sm190-190um-7-year-warranty": {
+    "type": "film",
+    "variants": {}
+  },
+  "nar-ppf-instant-self-healing-tpu-piano-black-pb15-190um-5-year-warranty": {
+    "type": "film",
+    "variants": {}
+  },
+  "fireball-wizard-graphene-ceramic-coating-kit-3-x-35ml-hybrid-nano-coating-for-paint-ppf": {
+    "type": "coating",
+    "variants": {}
+  },
+  "car-cosmic-ppf-installation-gel": {
+    "type": "tools",
+    "variants": {
+      "5 Ltrs": {
+        "image": "https://cdn.shopify.com/s/files/1/0647/6162/6880/files/PPF_GEL_FINAL_IMAGE.png?v=1789382395&width=560"
+      },
+      "500ml": {
+        "image": "https://cdn.shopify.com/s/files/1/0647/6162/6880/files/PPFGel.png?v=1787311936&width=560"
+      }
+    }
+  },
+  "ppf-soft-squeegee-set-of-3": {
+    "type": "tools",
+    "variants": {}
+  },
+  "blue-soft-squeegee-ppf-vinyl-wrap": {
+    "type": "tools",
+    "variants": {}
+  }
+}

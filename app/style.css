@@ -1247,3 +1247,9 @@ summary {
     grid-auto-columns: calc((100% - 2 * var(--brand-gap)) / 3);
   }
 }
+.shopControls + .shopControls {
+  margin-top: 10px;
+}
+.shopControls select[aria-label="PPF product type"] {
+  max-width: 100%;
+}
