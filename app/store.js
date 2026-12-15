@@ -20,6 +20,7 @@ import { items, calculate, today, address } from "./data";
 import Directory, { Featured, url, offline, photo } from "./directory";
 import { pages } from "./help";
 import BrandSlider from "./brand-slider";
+import CategoryShowcase from "./shop/category-showcase";
 import Invoice from "./invoice";
 const money = (x) => "₹" + x.toLocaleString("en-IN");
 function Catalog({ service, add, car, cart }) {
@@ -79,7 +80,7 @@ function Catalog({ service, add, car, cart }) {
     </section>
   );
 }
-export default function Store({ initial = "", children }) {
+export default function Store({ initial = "", children, showWorkshopProducts = false }) {
   const [route, R] = useState(initial);
   const home = offline ? "" : "/";
   useEffect(() => {
@@ -363,8 +364,7 @@ export default function Store({ initial = "", children }) {
               delivery
             </div>
             <Featured />
-            <Catalog {...{ add, cart }} service={false} />
-            <section className="shopCatalogLink"><a className="footAccent" href="/shop">Browse the full product catalogue →</a></section>
+            <CategoryShowcase />
             <section id="how">
               <small>03 / YOUR VISIT</small>
               <h2>How it works</h2>
@@ -395,6 +395,7 @@ export default function Store({ initial = "", children }) {
             <BrandSlider />
           </>
         ))}
+      {showWorkshopProducts && <Catalog {...{ add, cart }} service={false} />}
       <footer id="about" className="siteFoot">
         <div className="footGrid">
           <div className="footIntro">

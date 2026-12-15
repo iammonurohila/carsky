@@ -33,7 +33,7 @@ export default async function ShopPage({ params }) {
   const path = category.join("/");
   if (path && !categories.has(path)) notFound();
   return (
-    <Store>
+    <Store showWorkshopProducts={!path}>
       <Shop
         key={path}
         category={category}
